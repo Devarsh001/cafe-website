@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Brew & Bean - Artisan Coffee</title>
+    <meta name="description" content="Explore our beautiful coffee shop through stunning visuals of our space, coffee, and happy customers.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Lightbox2 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+    
+    <style>
+        /* Trendy Gallery Styles */
+        .gallery-swiper {
+            width: 100%;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .gallery-swiper .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 280px;
+            height: 380px;
+            filter: blur(4px);
+            transition: all 0.5s ease-in-out;
+            transform: scale(0.9);
+            opacity: 0.6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(83, 43, 20, 0.1);
+        }
+
+        .gallery-swiper .swiper-slide-active {
+            filter: blur(0);
+            transform: scale(1.1);
+            opacity: 1;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(83, 43, 20, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .gallery-swiper .swiper-slide {
+                width: 450px;
+                height: 550px;
+            }
+        }
+        
+        .gallery-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(59, 30, 14, 0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+
+        .gallery-swiper .swiper-slide:hover .gallery-image-overlay {
+            opacity: 1;
+        }
+
+        .gallery-zoom-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            background: rgba(250, 243, 224, 0.9);
+            color: #8b4a22;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gallery-swiper .swiper-slide:hover .gallery-zoom-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .swiper-pagination-bullet {
+            background: #a65d2c;
+            width: 10px;
+            height: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .swiper-pagination-bullet-active {
+            width: 24px;
+            border-radius: 5px;
+            background: #6f3a1b;
+        }
+
+        .gallery-nav-btn {
+            color: #6f3a1b;
+            background: rgba(250, 243, 224, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-nav-btn:hover {
+            background: #6f3a1b;
+            color: #faf3e0;
+            transform: scale(1.1);
+        }
+
+        .gallery-nav-btn::after {
+            font-size: 1.2rem !important;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="bg-cream text-gray-800">
+
+    <!-- Navigation (Same across all pages) -->
+    <nav class="fixed w-full z-40 transition-all duration-300 bg-cream/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 md:px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="text-2xl md:text-3xl font-bold text-coffee-700">
+                    Brew & <span class="text-coffee-500">Bean</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link">Home</a>
+                    <a href="menu.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link">Menu</a>
+                    <a href="about.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link">About</a>
+                    <a href="gallery.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link active">Gallery</a>
+                    <a href="contact.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden text-coffee-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu with Slide Animation -->
+            <div id="mobile-menu" class="fixed top-0 left-0 w-64 h-full bg-cream shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+                <div class="flex flex-col h-full">
+                    <div class="flex justify-between items-center p-6 border-b border-coffee-200">
+                        <span class="text-xl font-bold text-coffee-700">Menu</span>
+                        <button id="close-menu" class="text-coffee-600 text-2xl">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="flex flex-col space-y-6 p-6">
+                        <a href="index.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link">Home</a>
+                        <a href="menu.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link">Menu</a>
+                        <a href="about.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link">About</a>
+                        <a href="gallery.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link active">Gallery</a>
+                        <a href="contact.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link">Contact</a>
+                    </div>
+                    <div class="mt-auto p-6 border-t border-coffee-200">
+                        <div class="flex space-x-4">
+                            <a href="https://instagram.com" target="_blank" class="text-coffee-600 hover:text-coffee-700"><i class="fab fa-instagram text-xl"></i></a>
+                            <a href="https://facebook.com" target="_blank" class="text-coffee-600 hover:text-coffee-700"><i class="fab fa-facebook text-xl"></i></a>
+                            <a href="https://twitter.com" target="_blank" class="text-coffee-600 hover:text-coffee-700"><i class="fab fa-twitter text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Overlay -->
+            <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        <section class="py-20 overflow-hidden relative">
+            <!-- Decorative Elements -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-coffee-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-coffee-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+            <div class="container mx-auto px-4 md:px-6 relative z-10">
+                <div class="text-center mb-16">
+                    <span class="text-coffee-500 font-semibold tracking-wider uppercase text-sm mb-2 block" data-aos="fade-up">Visual Journey</span>
+                    <h1 class="text-5xl md:text-7xl font-bold text-coffee-800 mb-6" data-aos="fade-down" data-aos-delay="100">Our Aesthetic
+                        <!-- <span class="text-transparent bg-clip-text bg-gradient-to-r from-coffee-600 to-coffee-400">Aesthetic</span> -->
+                    </h1>
+                    <p class="text-xl text-coffee-600 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                        Experience the warmth, the details, and the passion poured into every corner of Brew & Bean.
+                    </p>
+                </div>
+
+                <!-- Swiper 3D Coverflow Gallery -->
+                <div class="swiper gallery-swiper" data-aos="zoom-in" data-aos-duration="1000">
+                    <div class="swiper-wrapper">
+                        <!-- Slide 1 -->
+                        <!-- <div class="swiper-slide relative cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1610190184451-b84784b1d9bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Coffee Art" 
+                                 class="w-full h-full object-cover" loading="lazy">
+                            <div class="gallery-image-overlay">
+                                <div class="text-cream transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                    <h3 class="text-2xl font-bold mb-1">Coffee Art</h3>
+                                    <p class="text-sm text-coffee-100">The perfect pour</p>
+                                </div>
+                            </div>
+                            <a href="https://images.unsplash.com/photo-1610190184451-b84784b1d9bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="premium-gallery" data-title="Coffee Art" class="absolute inset-0 z-20">
+                                <div class="gallery-zoom-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </a>
+                        </div> -->
+
+                        <!-- Slide 2 -->
+                        <div class="swiper-slide relative cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Our Space" 
+                                 class="w-full h-full object-cover" loading="lazy">
+                            <div class="gallery-image-overlay">
+                                <div class="text-cream transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                    <h3 class="text-2xl font-bold mb-1">The Interior</h3>
+                                    <p class="text-sm text-coffee-100">Cozy vibes</p>
+                                </div>
+                            </div>
+                            <a href="https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="premium-gallery" data-title="Our Spaces" class="absolute inset-0 z-20">
+                                <div class="gallery-zoom-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="swiper-slide relative cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Pour Over" 
+                                 class="w-full h-full object-cover" loading="lazy">
+                            <div class="gallery-image-overlay">
+                                <div class="text-cream transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                    <h3 class="text-2xl font-bold mb-1">Pour Over</h3>
+                                    <p class="text-sm text-coffee-100">Precision brewing</p>
+                                </div>
+                            </div>
+                            <a href="https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="premium-gallery" data-title="Pour Over" class="absolute inset-0 z-20">
+                                <div class="gallery-zoom-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="swiper-slide relative cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Latte Art" 
+                                 class="w-full h-full object-cover" loading="lazy">
+                            <div class="gallery-image-overlay">
+                                <div class="text-cream transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                    <h3 class="text-2xl font-bold mb-1">Latte Art</h3>
+                                    <p class="text-sm text-coffee-100">Crafted with care</p>
+                                </div>
+                            </div>
+                            <a href="https://images.unsplash.com/photo-1563636619-e9143da7973b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="premium-gallery" data-title="Latte Art" class="absolute inset-0 z-20">
+                                <div class="gallery-zoom-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Slide 5 -->
+                        <div class="swiper-slide relative cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Fresh Pastries" 
+                                 class="w-full h-full object-cover" loading="lazy">
+                            <div class="gallery-image-overlay">
+                                <div class="text-cream transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                    <h3 class="text-2xl font-bold mb-1">Fresh Pastries</h3>
+                                    <p class="text-sm text-coffee-100">Baked daily</p>
+                                </div>
+                            </div>
+                            <a href="https://images.unsplash.com/photo-1606491956689-2ea866880c84?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="premium-gallery" data-title="Fresh Pastries" class="absolute inset-0 z-20">
+                                <div class="gallery-zoom-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <!-- Slide 6 -->
+                        <div class="swiper-slide relative cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Cozy Corner" 
+                                 class="w-full h-full object-cover" loading="lazy">
+                            <div class="gallery-image-overlay">
+                                <div class="text-cream transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                    <h3 class="text-2xl font-bold mb-1">Cozy Corner</h3>
+                                    <p class="text-sm text-coffee-100">Your happy place</p>
+                                </div>
+                            </div>
+                            <a href="https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="premium-gallery" data-title="Cozy Corner" class="absolute inset-0 z-20">
+                                <div class="gallery-zoom-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Slide 7 -->
+                        <div class="swiper-slide relative cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Coffee Beans" 
+                                 class="w-full h-full object-cover" loading="lazy">
+                            <div class="gallery-image-overlay">
+                                <div class="text-cream transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                                    <h3 class="text-2xl font-bold mb-1">Premium Bean</h3>
+                                    <p class="text-sm text-coffee-100">Artisan roasted</p>
+                                </div>
+                            </div>
+                            <a href="https://images.unsplash.com/photo-1596797038530-2c107229654b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" data-lightbox="premium-gallery" data-title="Coffee Beans" class="absolute inset-0 z-20">
+                                <div class="gallery-zoom-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="swiper-pagination mt-10 relative"></div>
+                    
+                    <!-- Navigation Buttons -->
+                    <div class="swiper-button-next gallery-nav-btn hidden md:flex right-4 md:right-10"></div>
+                    <div class="swiper-button-prev gallery-nav-btn hidden md:flex left-4 md:left-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (Same across all pages) -->
+    <footer class="bg-coffee-900 text-cream py-12">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Brew & Bean</h3>
+                    <p class="text-coffee-200">Crafting perfect moments, one cup at a time.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-coffee-200">
+                        <li><a href="index.html" class="hover:text-cream transition">Home</a></li>
+                        <li><a href="menu.html" class="hover:text-cream transition">Menu</a></li>
+                        <li><a href="about.html" class="hover:text-cream transition">About</a></li>
+                        <li><a href="gallery.html" class="hover:text-cream transition">Gallery</a></li>
+                        <li><a href="contact.html" class="hover:text-cream transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Newsletter</h4>
+                    <p class="text-coffee-200 mb-4">Subscribe for updates and special offers!</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email"
+                            class="bg-coffee-800 text-cream px-4 py-2 rounded-l-full focus:outline-none w-full">
+                        <button class="bg-coffee-600 hover:bg-coffee-500 px-4 py-2 rounded-r-full transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com" target="_blank" class="text-coffee-200 hover:text-cream text-2xl transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="text-coffee-200 hover:text-cream text-2xl transition">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="text-coffee-200 hover:text-cream text-2xl transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" class="text-coffee-200 hover:text-cream text-2xl transition">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-coffee-800 mt-8 pt-8 text-center text-coffee-300">
+                <p>&copy; 2024 Brew & Bean Coffee Co. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    </main>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/15551234567" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:bg-green-600 transition-all z-50 hover:scale-110" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Initialize Gallery Swiper -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const gallerySwiper = new Swiper('.gallery-swiper', {
+                effect: 'coverflow',
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: 'auto',
+                coverflowEffect: {
+                    rotate: 10,
+                    stretch: 0,
+                    depth: 250,
+                    modifier: 1,
+                    slideShadows: true,
+                },
+                loop: true,
+                autoplay: {
+                    delay: 3500,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                keyboard: {
+                    enabled: true,
+                }
+            });
+
+            // Pause autoplay on modal open (Lightbox requires jQuery for its events sadly, but lets add simple listeners to pause swiper)
+            // Just general hover pause
+            document.querySelector('.gallery-swiper').addEventListener('mouseenter', () => {
+                gallerySwiper.autoplay.stop();
+            });
+            document.querySelector('.gallery-swiper').addEventListener('mouseleave', () => {
+                gallerySwiper.autoplay.start();
+            });
+            
+            // Re-init AOS for dynamically loaded images if any
+            if(typeof AOS !== 'undefined') {
+                AOS.init();
+            }
+            
+            // Custom Lightbox Options
+            lightbox.option({
+              'resizeDuration': 200,
+              'wrapAround': true,
+              'fadeDuration': 300,
+              'imageFadeDuration': 300,
+              'disableScrolling': true
+            });
+        });
+    </script>
+</body>
+
+</html>

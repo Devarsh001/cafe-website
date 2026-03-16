@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | Brew & Bean - Artisan Coffee</title>
+    <meta name="description" content="Explore our extensive menu featuring specialty coffee, espresso drinks, cold brew, snacks, and desserts.">
+    <meta name="keywords" content="coffee menu, café menu, espresso, cold brew, snacks, desserts">
+    <meta name="author" content="Brew & Bean">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f1',
+                            100: '#f5e6d3',
+                            200: '#e6ccb0',
+                            300: '#d4a87a',
+                            400: '#c2854f',
+                            500: '#a65d2c',
+                            600: '#8b4a22',
+                            700: '#6f3a1b',
+                            800: '#532b14',
+                            900: '#3b1e0e',
+                        },
+                        cream: '#faf3e0',
+                        beige: '#f8f0e6',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cream text-gray-800 overflow-x-hidden">
+
+    <!-- Floating Coffee Cup (GSAP Animated) -->
+    <!-- <div id="floating-cup" class="fixed left-1/2 -translate-x-1/2 z-50 pointer-events-none hidden md:block">
+        <div class="relative w-20 h-20 md:w-24 md:h-24">
+            <div class="absolute inset-0 bg-coffee-500 rounded-full opacity-20 blur-xl animate-pulse"></div>
+            <img src="https://placehold.co/200x200/8B4513/FFFFFF/png?text=☕" alt="Floating Coffee Cup"
+                class="w-full h-full object-contain drop-shadow-2xl relative z-10" loading="lazy">
+            <div class="steam-effect absolute -top-10 left-1/2 transform -translate-x-1/2 pointer-events-none">
+                <div class="steam-particle w-4 h-4 bg-white/30 rounded-full blur-md animate-steam1"></div>
+                <div class="steam-particle w-6 h-6 bg-white/20 rounded-full blur-md animate-steam2"></div>
+                <div class="steam-particle w-3 h-3 bg-white/40 rounded-full blur-md animate-steam3"></div>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Navigation (Same across all pages) -->
+    <nav class="fixed w-full z-40 transition-all duration-300 bg-cream/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 md:px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="text-2xl md:text-3xl font-bold text-coffee-700">
+                    Brew & <span class="text-coffee-500">Bean</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link">Home</a>
+                    <a href="menu.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link active">Menu</a>
+                    <a href="about.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link">About</a>
+                    <a href="gallery.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link">Gallery</a>
+                    <a href="contact.html" class="text-coffee-800 hover:text-coffee-600 transition nav-link">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden text-coffee-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu with Slide Animation -->
+            <div id="mobile-menu" class="fixed top-0 left-0 w-64 h-full bg-cream shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+                <div class="flex flex-col h-full">
+                    <div class="flex justify-between items-center p-6 border-b border-coffee-200">
+                        <span class="text-xl font-bold text-coffee-700">Menu</span>
+                        <button id="close-menu" class="text-coffee-600 text-2xl">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="flex flex-col space-y-6 p-6">
+                        <a href="index.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link">Home</a>
+                        <a href="menu.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link active">Menu</a>
+                        <a href="about.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link">About</a>
+                        <a href="gallery.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link">Gallery</a>
+                        <a href="contact.html" class="text-coffee-800 hover:text-coffee-600 transition text-lg font-medium mobile-nav-link">Contact</a>
+                    </div>
+                    <div class="mt-auto p-6 border-t border-coffee-200">
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-coffee-600 hover:text-coffee-700"><i class="fab fa-instagram text-xl"></i></a>
+                            <a href="#" class="text-coffee-600 hover:text-coffee-700"><i class="fab fa-facebook text-xl"></i></a>
+                            <a href="#" class="text-coffee-600 hover:text-coffee-700"><i class="fab fa-twitter text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Overlay -->
+            <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        <!-- Menu Header -->
+        <section class="py-16 bg-gradient-to-b from-coffee-100 to-cream">
+            <div class="container mx-auto px-4 md:px-6 text-center">
+                <h1 class="text-5xl md:text-6xl font-bold text-coffee-800 mb-4" data-aos="fade-down">Our Menu</h1>
+                <p class="text-xl text-coffee-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                    Explore our carefully crafted selections, from signature dishes to delightful snacks
+                </p>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="py-12">
+            <div class="container mx-auto px-4 md:px-6">
+                <!-- Filter Tabs -->
+                <style>
+                    .hide-scrollbar::-webkit-scrollbar {
+                        display: none;
+                    }
+                    .hide-scrollbar {
+                        -ms-overflow-style: none;
+                        scrollbar-width: none;
+                    }
+                </style>
+                <div class="flex overflow-x-auto md:flex-wrap md:justify-center gap-3 mb-8 pb-2 hide-scrollbar" data-aos="fade-up">
+                    <button class="filter-btn flex-shrink-0 whitespace-nowrap px-6 py-3 rounded-full text-sm font-semibold transition-all bg-coffee-600 text-cream" data-filter="all">
+                        All Items
+                    </button>
+                    <button class="filter-btn flex-shrink-0 whitespace-nowrap px-6 py-3 rounded-full text-sm font-semibold transition-all bg-coffee-100 text-coffee-700 hover:bg-coffee-200" data-filter="bestseller">
+                        <i class="fas fa-crown mr-2"></i>Best Sellers
+                    </button>
+                    <button class="filter-btn flex-shrink-0 whitespace-nowrap px-6 py-3 rounded-full text-sm font-semibold transition-all bg-coffee-100 text-coffee-700 hover:bg-coffee-200" data-filter="special">
+                        <i class="fas fa-star mr-2"></i>Our Special
+                    </button>
+                    <button class="filter-btn flex-shrink-0 whitespace-nowrap px-6 py-3 rounded-full text-sm font-semibold transition-all bg-coffee-100 text-coffee-700 hover:bg-coffee-200" data-filter="coffee">
+                        <i class="fas fa-mug-hot mr-2"></i>Coffee
+                    </button>
+                    <button class="filter-btn flex-shrink-0 whitespace-nowrap px-6 py-3 rounded-full text-sm font-semibold transition-all bg-coffee-100 text-coffee-700 hover:bg-coffee-200" data-filter="espresso">
+                        <i class="fas fa-coffee mr-2"></i>Espresso
+                    </button>
+                    <button class="filter-btn flex-shrink-0 whitespace-nowrap px-6 py-3 rounded-full text-sm font-semibold transition-all bg-coffee-100 text-coffee-700 hover:bg-coffee-200" data-filter="cold">
+                        <i class="fas fa-snowflake mr-2"></i>Cold Brew
+                    </button>
+                    <button class="filter-btn flex-shrink-0 whitespace-nowrap px-6 py-3 rounded-full text-sm font-semibold transition-all bg-coffee-100 text-coffee-700 hover:bg-coffee-200" data-filter="snacks">
+                        <i class="fas fa-cookie-bite mr-2"></i>Snacks
+                    </button>
+                    <button class="filter-btn flex-shrink-0 whitespace-nowrap px-6 py-3 rounded-full text-sm font-semibold transition-all bg-coffee-100 text-coffee-700 hover:bg-coffee-200" data-filter="desserts">
+                        <i class="fas fa-cake mr-2"></i>Desserts
+                    </button>
+                </div>
+
+                <!-- Menu Grid -->
+                <div class="menu-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Coffee Items -->
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="coffee" data-tags="bestseller">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">
+                                Best Seller
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-mug-hot text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">House Blend Coffee</h3>
+                            <p class="text-coffee-600 text-center mb-4">Our signature daily brew</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 150</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="coffee" data-tags="">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-mug-saucer text-coffee-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Americano</h3>
+                        <p class="text-coffee-600 text-center mb-4">Espresso with hot water</p>
+                        <div class="flex justify-center items-center mt-4">
+                            <span class="text-coffee-700 font-bold text-lg">₹ 150</span>
+                        </div>
+                    </div>
+
+                    <!-- Espresso Items -->
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="espresso" data-tags="bestseller">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">
+                                Best Seller
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-coffee text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Espresso</h3>
+                            <p class="text-coffee-600 text-center mb-4">Rich & bold single shot</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 99</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="espresso" data-tags="">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-whiskey-glass text-coffee-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Macchiato</h3>
+                        <p class="text-coffee-600 text-center mb-4">Espresso with milk foam</p>
+                        <div class="flex justify-center items-center mt-4">
+                            <span class="text-coffee-700 font-bold text-lg">₹ 89</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="espresso" data-tags="special">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-purple-500 text-white text-xs px-2 py-1 rounded-full">
+                                Chef's Special
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-mug-hot text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Cappuccino</h3>
+                            <p class="text-coffee-600 text-center mb-4">Smooth with frothy milk</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 179</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="espresso" data-tags="">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-mug-hot text-coffee-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Latte</h3>
+                        <p class="text-coffee-600 text-center mb-4">Creamy & comforting</p>
+                        <div class="flex justify-center items-center mt-4">
+                            <span class="text-coffee-700 font-bold text-lg">₹ 119</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="espresso" data-tags="special">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-purple-500 text-white text-xs px-2 py-1 rounded-full">
+                                Chef's Special
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-mug-hot text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Flat White</h3>
+                            <p class="text-coffee-600 text-center mb-4">Double shot with velvety milk</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 149</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cold Brew Items -->
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="cold" data-tags="bestseller">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">
+                                Best Seller
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-martini-glass text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Cold Brew</h3>
+                            <p class="text-coffee-600 text-center mb-4">Smooth & refreshing</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 199</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="cold" data-tags="special">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-purple-500 text-white text-xs px-2 py-1 rounded-full">
+                                Chef's Special
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-martini-glass text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Nitro Cold Brew</h3>
+                            <p class="text-coffee-600 text-center mb-4">Infused with nitrogen</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 249</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="cold" data-tags="">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-martini-glass text-coffee-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Iced Latte</h3>
+                        <p class="text-coffee-600 text-center mb-4">Chilled espresso with milk</p>
+                        <div class="flex justify-center items-center mt-4">
+                            <span class="text-coffee-700 font-bold text-lg">₹ 199</span>
+                        </div>
+                    </div>
+
+                    <!-- Snacks Items -->
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="snacks" data-tags="bestseller">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">
+                                Best Seller
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-cookie-bite text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Croissant</h3>
+                            <p class="text-coffee-600 text-center mb-4">Buttery, flaky pastry</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 149</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="snacks" data-tags="">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-bread-slice text-coffee-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Bagel</h3>
+                        <p class="text-coffee-600 text-center mb-4">With cream cheese</p>
+                        <div class="flex justify-center items-center mt-4">
+                            <span class="text-coffee-700 font-bold text-lg">₹ 129</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="snacks" data-tags="special">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-purple-500 text-white text-xs px-2 py-1 rounded-full">
+                                Chef's Special
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-egg text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Breakfast Sandwich</h3>
+                            <p class="text-coffee-600 text-center mb-4">Egg, cheese, bacon</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 249</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desserts Items -->
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="desserts" data-tags="bestseller">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">
+                                Best Seller
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-cake text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Cheesecake</h3>
+                            <p class="text-coffee-600 text-center mb-4">New York style</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 299</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="desserts" data-tags="">
+                        <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-cookie text-coffee-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Chocolate Chip Cookie</h3>
+                        <p class="text-coffee-600 text-center mb-4">Fresh baked daily</p>
+                        <div class="flex justify-center items-center mt-4">
+                            <span class="text-coffee-700 font-bold text-lg">₹ 149</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-item bg-cream rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all" data-category="desserts" data-tags="special">
+                        <div class="relative">
+                            <div class="absolute top-0 right-0 bg-purple-500 text-white text-xs px-2 py-1 rounded-full">
+                                Chef's Special
+                            </div>
+                            <div class="w-20 h-20 mx-auto mb-4 bg-coffee-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-cake-candles text-coffee-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-coffee-800 text-center mb-2">Brownie</h3>
+                            <p class="text-coffee-600 text-center mb-4">With walnuts</p>
+                            <div class="flex justify-center items-center mt-4">
+                                <span class="text-coffee-700 font-bold text-lg">₹ 199</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items Count -->
+                <div class="text-center mt-8 text-coffee-600">
+                    <span id="items-count" class="inline-block px-4 py-2 bg-coffee-50 rounded-full text-sm">Showing 16 items</span>
+                </div>
+            </div>
+        </section>
+
+         <footer class="bg-coffee-900 text-cream py-12">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Brew & Bean</h3>
+                    <p class="text-coffee-200">Crafting perfect moments, one cup at a time.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-coffee-200">
+                        <li><a href="index.html" class="hover:text-cream transition">Home</a></li>
+                        <li><a href="menu.html" class="hover:text-cream transition">Menu</a></li>
+                        <li><a href="about.html" class="hover:text-cream transition">About</a></li>
+                        <li><a href="gallery.html" class="hover:text-cream transition">Gallery</a></li>
+                        <li><a href="contact.html" class="hover:text-cream transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Newsletter</h4>
+                    <p class="text-coffee-200 mb-4">Subscribe for updates and special offers!</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email"
+                            class="bg-coffee-800 text-cream px-4 py-2 rounded-l-full focus:outline-none w-full">
+                        <button class="bg-coffee-600 hover:bg-coffee-500 px-4 py-2 rounded-r-full transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-coffee-200 hover:text-cream text-2xl transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-coffee-200 hover:text-cream text-2xl transition">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-coffee-200 hover:text-cream text-2xl transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-coffee-200 hover:text-cream text-2xl transition">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-coffee-800 mt-8 pt-8 text-center text-coffee-300">
+                <p>&copy; 2024 Brew & Bean Coffee Co. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    </main>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/15551234567" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:bg-green-600 transition-all z-50 hover:scale-110" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+
+</html>
